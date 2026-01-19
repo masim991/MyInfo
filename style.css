@@ -1,0 +1,424 @@
+/* Reset & Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Prevent scroll while intro is visible if desired, but overlay handles it */
+}
+
+/* Intro Canvas Overlay */
+#intro-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9998;
+    /* Behind text but above content */
+    background: #fdfbf7;
+    /* Start beige matching design */
+    transition: opacity 1s ease-out;
+    pointer-events: auto;
+}
+
+#intro-canvas.fade-out {
+    opacity: 0.1;
+    /* Keep 10% visible */
+    pointer-events: none;
+    /* Allow clicking through to content */
+}
+
+/* Intro Text */
+#intro-text {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #333;
+    pointer-events: none;
+    /* Let clicks pass through to canvas handler initially if needed, or handle on body */
+    transition: opacity 0.5s ease-out;
+    text-align: center;
+    width: 100%;
+}
+
+#intro-text.hidden {
+    opacity: 0;
+}
+
+body {
+    font-family: 'Noto Sans KR', 'Roboto', sans-serif;
+    color: #4a4a4a;
+    /* Softer text color */
+    line-height: 1.6;
+    background-color: #f5f1ea;
+    /* Slightly darker beige for outer background */
+}
+
+/* Layout Container */
+.container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #fdfbf7;
+    /* Very light pastel brown/beige */
+    max-width: 1400px;
+    /* Max width to prevent it from getting too stretched on large screens */
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(92, 64, 51, 0.1);
+    /* Warmer shadow */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 300px;
+    background: linear-gradient(135deg, #b8f0d6 0%, #68d8aa 100%);
+    /* Pastel Green Gradient */
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    flex-shrink: 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.avatar-circle {
+    width: 180px;
+    height: 180px;
+    background-color: #f0f0f0;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 5px solid #fff;
+}
+
+.avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sidebar h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #444;
+}
+
+.sidebar h2 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.divider {
+    width: 80%;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.5);
+    /* Dashed line effect simulation */
+    border-top: 1px dashed #fff;
+    margin: 20px 0 40px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+    width: 100%;
+}
+
+.contact-item {
+    text-align: center;
+    color: #555;
+}
+
+.contact-item i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+.contact-item p {
+    font-size: 0.9rem;
+    color: #444;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 40px 60px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header & Nav */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-main {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #5c4033;
+    /* Dark brown for logo */
+}
+
+.logo-sub {
+    font-size: 1rem;
+    color: #8b7355;
+    /* Lighter brown */
+}
+
+.top-nav nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.top-nav nav a {
+    text-decoration: none;
+    color: #8b7355;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.top-nav nav a:hover,
+.top-nav nav a.active {
+    color: #5c4033;
+}
+
+.section-divider {
+    border: 0;
+    height: 1px;
+    background-color: #68d8aa;
+    /* Matching green */
+    margin-bottom: 40px;
+}
+
+/* Section Container */
+.section-container {
+    margin-bottom: 60px;
+}
+
+.section-title {
+    text-align: center;
+    color: #5bb58e;
+    /* Darker pastel green for text */
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: 1px solid #68d8aa;
+    border-radius: 20px;
+    padding: 8px 0;
+    margin-bottom: 40px;
+    width: 100%;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05);
+    background: linear-gradient(to right, #ffffff, #f0fdf7, #ffffff);
+    /* Wood/Beige gradient */
+}
+
+/* Profile Content */
+.profile-content {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.btn {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: none;
+    color: white;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-resume {
+    background-color: #ffb7b2;
+    /* Pastel Red/Pink */
+}
+
+.btn-project {
+    background-color: #a0e7e5;
+    /* Pastel Teal/Cyan */
+}
+
+.intro-text h4 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #5c4033;
+}
+
+.intro-text p {
+    color: #6b5b4e;
+    margin-bottom: 5px;
+}
+
+/* Timeline (Education/Military) */
+.timeline {
+    position: relative;
+    padding: 20px 0;
+}
+
+/* Vertical dashed line */
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    /* Center line? Design has separate sections but connected somewhat. Let's try centered for now based on 'timeline' look, but design shows icons aligned. */
+    width: 1px;
+    background-image: linear-gradient(to bottom, #8b7355 50%, transparent 50%);
+    background-size: 1px 10px;
+    /* Dashed */
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    display: flex;
+    margin-bottom: 40px;
+    position: relative;
+    width: 50%;
+}
+
+.timeline-item.left {
+    left: 0;
+    flex-direction: row-reverse;
+    /* Icon near center */
+    padding-right: 30px;
+    text-align: right;
+    /* Align text towards center */
+}
+
+.timeline-item.right {
+    left: 50%;
+    padding-left: 30px;
+    text-align: left;
+}
+
+.timeline-icon {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    color: #6b5b4e;
+    font-size: 1.8rem;
+    top: 0;
+}
+
+.timeline-item.left .timeline-icon {
+    right: -20px;
+    /* Center centered on line */
+}
+
+.timeline-item.right .timeline-icon {
+    left: -20px;
+}
+
+/* Correct icon positioning */
+.timeline-item.left .timeline-icon {
+    right: -25px;
+    /* Adjust to sit on line */
+    background: #fdfbf7;
+    /* Hide line behind icon if needed */
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.timeline-item.right .timeline-icon {
+    left: -25px;
+    background: #fdfbf7;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.timeline-content .date {
+    display: block;
+    color: #5bb58e;
+    /* Matching green */
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.timeline-content h5 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #5c4033;
+}
+
+.timeline-content p {
+    font-size: 0.9rem;
+    color: #6b5b4e;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .timeline::before {
+        left: 20px;
+        /* Move line to left on mobile */
+    }
+
+    .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        padding-left: 50px !important;
+        padding-right: 0 !important;
+        text-align: left !important;
+        flex-direction: row !important;
+    }
+
+    .timeline-item .timeline-icon {
+        left: 0 !important;
+        right: auto !important;
+    }
+}
